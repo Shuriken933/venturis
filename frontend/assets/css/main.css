@@ -1,0 +1,205 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Custom CSS Variables */
+:root {
+  --color-background: #050f16;
+  --color-surface: #0f2a42;
+  --color-primary: #40b27d;
+  --color-secondary: #f7c91f;
+  --color-accent: #4080b0;
+  --color-text: #f0f4f8;
+  --color-text-muted: #8db3d0;
+}
+
+/* Base Styles */
+@layer base {
+  * {
+    @apply border-navy-800;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-navy-950 text-navy-50 antialiased;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-navy-50;
+  }
+
+  h1 {
+    @apply text-4xl lg:text-5xl;
+  }
+
+  h2 {
+    @apply text-3xl lg:text-4xl;
+  }
+
+  h3 {
+    @apply text-2xl lg:text-3xl;
+  }
+
+  h4 {
+    @apply text-xl lg:text-2xl;
+  }
+
+  a {
+    @apply text-petroleum-400 hover:text-petroleum-300 transition-colors duration-200;
+  }
+}
+
+/* Component Styles */
+@layer components {
+  /* Card Styles */
+  .card {
+    @apply bg-navy-900 border border-navy-800 rounded-lg shadow-lg;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:shadow-petroleum-500/10 hover:border-petroleum-600;
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    @apply bg-petroleum-600 hover:bg-petroleum-500 text-white font-medium px-4 py-2 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply bg-navy-800 hover:bg-navy-700 text-navy-50 font-medium px-4 py-2 rounded-lg transition-all duration-200;
+  }
+
+  .btn-outline {
+    @apply border border-petroleum-600 text-petroleum-400 hover:bg-petroleum-600 hover:text-white font-medium px-4 py-2 rounded-lg transition-all duration-200;
+  }
+
+  /* Input Styles */
+  .input-field {
+    @apply bg-navy-900 border border-navy-700 text-navy-50 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-petroleum-500 focus:border-transparent transition-all duration-200;
+  }
+
+  /* Badge Styles */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply bg-petroleum-900/50 text-petroleum-400 border border-petroleum-700;
+  }
+
+  .badge-warning {
+    @apply bg-golden-900/50 text-golden-400 border border-golden-700;
+  }
+
+  .badge-danger {
+    @apply bg-red-900/50 text-red-400 border border-red-700;
+  }
+
+  .badge-info {
+    @apply bg-navy-800/50 text-navy-400 border border-navy-600;
+  }
+
+  /* Scrollbar Styles */
+  .scrollbar-thin::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-navy-900 rounded;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-navy-700 rounded hover:bg-navy-600;
+  }
+
+  /* Map Container */
+  .map-container {
+    @apply relative w-full h-full rounded-lg overflow-hidden shadow-2xl border border-navy-800;
+  }
+
+  /* Glass Morphism Effect */
+  .glass {
+    @apply bg-navy-900/80 backdrop-blur-md border border-navy-800/50;
+  }
+
+  /* Gradient Background */
+  .gradient-bg {
+    background: linear-gradient(135deg, #0f2a42 0%, #050f16 100%);
+  }
+
+  /* Data Visualization */
+  .chart-container {
+    @apply bg-navy-900 rounded-lg p-4 border border-navy-800;
+  }
+
+  /* Status Indicators */
+  .status-dot {
+    @apply w-2 h-2 rounded-full inline-block;
+  }
+
+  .status-online {
+    @apply bg-petroleum-500 animate-pulse-slow;
+  }
+
+  .status-offline {
+    @apply bg-red-500;
+  }
+
+  .status-warning {
+    @apply bg-golden-500 animate-pulse-slow;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-petroleum-400 to-golden-400 bg-clip-text text-transparent;
+  }
+
+  .border-gradient {
+    border-image: linear-gradient(to right, #40b27d, #f7c91f) 1;
+  }
+
+  /* Animation utilities */
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+/* Leaflet Map Custom Styles */
+.leaflet-container {
+  @apply bg-navy-950 font-sans;
+}
+
+.leaflet-popup-content-wrapper {
+  @apply bg-navy-900 text-navy-50 rounded-lg shadow-xl border border-navy-700;
+}
+
+.leaflet-popup-tip {
+  @apply bg-navy-900;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  @apply animate-spin rounded-full h-8 w-8 border-b-2 border-petroleum-500;
+}
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+}
